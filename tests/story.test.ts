@@ -16,7 +16,7 @@ test('the report agrees with the simulation, and every sentence is complete', ()
     for (const e of sim.events) if (e.kind === 'extinct') lines.push(extinctNote(e).title, extinctNote(e).line);
     for (const f of sim.fates) if (f.extinctAt !== null) lines.push(grave(f).line);
     for (const l of lines) assert.doesNotMatch(l, /undefined|null|NaN|Infinity|\u2014/, l);
-    assert.ok(r.facts.some((f) => f.includes('once') && f.includes('dropped')));
+    assert.ok(r.facts.some((f) => f.includes('1번') && f.includes('떨어뜨렸습니다')));
   }
 });
 
@@ -39,7 +39,7 @@ test('the yearly digest counts only what is new', () => {
   assert.equal(digest(a, tally(sim)), null);
   while (sim.t < YEAR) sim.step();
   const b = tally(sim);
-  assert.match(digest(a, b)!, /^\d+ [A-Z]/);
+  assert.match(digest(a, b)!, /^[가-힣]+.* \d+마리/);
   assert.equal(digest(b, tally(sim)), null);
 });
 
