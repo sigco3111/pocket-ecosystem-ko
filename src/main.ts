@@ -132,7 +132,7 @@ function meddle(c: Change): void {
   if (c.kind !== 'drop') ui.say({ line: changeLine(c) });
   if (setup.journal.length >= MEDDLING) {
     ui.glue();
-    ui.say({ line: 'The knobs came off. You will have to live with these rules.' });
+    ui.say({ line: '손잡이가 떨어졌습니다. 이제 이 규칙으로 계속해야 합니다.' });
   }
 }
 
@@ -161,16 +161,16 @@ function describe(a: Animal): string {
   const s = SPECIES[a.sp]!;
   const years = Math.floor(a.age / YEAR);
   const looks: string[] = [];
-  if (a.size > 1.13) looks.push('big');
-  else if (a.size < 0.87) looks.push('small');
-  if (a.fur > 1.15) looks.push('fluffy');
-  else if (a.fur < 0.85) looks.push('a bit bald');
-  if (a.legs > 1.15) looks.push('long legs');
-  else if (a.legs < 0.85) looks.push('short legs');
+  if (a.size > 1.13) looks.push('큰 몸집');
+  else if (a.size < 0.87) looks.push('작은 몸집');
+  if (a.fur > 1.15) looks.push('복슬복슬한 털');
+  else if (a.fur < 0.85) looks.push('성긴 털');
+  if (a.legs > 1.15) looks.push('긴 다리');
+  else if (a.legs < 0.85) looks.push('짧은 다리');
   const full = a.energy / (100 * a.size * (sim.rules.laws.huge ? 2 : 1));
-  const mood = full < 0.3 ? 'starving' : full < 0.5 ? 'hungry' : a.eating ? 'eating' : null;
+  const mood = full < 0.3 ? '굶주림' : full < 0.5 ? '배고픔' : a.eating ? '먹는 중' : null;
   if (mood) looks.push(mood);
-  return `${s.name}, ${years === 0 ? 'under a year old' : years === 1 ? '1 year old' : `${years} years old`}${looks.length ? `, ${looks.join(', ')}` : ''}`;
+  return `${s.name}, ${years === 0 ? '한 살 미만' : years === 1 ? '한 살' : `${years}살`}${looks.length ? `, ${looks.join(', ')}` : ''}`;
 }
 
 /** Tells the player what the simulation has done since we last asked. */
@@ -214,7 +214,7 @@ function step(): void {
     const now = tally(sim);
     const d = digest(count, now);
     count = now;
-    if (d !== null) ui.say({ title: `Year ${y - 1}:`, line: d });
+    if (d !== null) ui.say({ title: `${y - 1}년 차:`, line: d });
     const f = forecast(y, sim.moods[y - 1] ?? 0);
     if (f !== null) ui.say({ line: f });
   }
@@ -272,7 +272,7 @@ function advance(dt: number): void {
   view.frame(sim, dt, steps, acc, ui.state === 'setup' ? 0 : undefined);
   const a = view.followed === null ? undefined : sim.animals.find((o) => o.id === view.followed);
   if (a !== undefined && who !== null) ui.tag(view.tag(), who.name, describe(a));
-  else if (view.followed !== null && who !== null) ui.tag(view.tag(), who.name, 'no longer with us');
+  else if (view.followed !== null && who !== null) ui.tag(view.tag(), who.name, '더 이상 같이 있지 않습니다');
   else ui.tag(null);
 }
 
@@ -281,7 +281,7 @@ const link = (): string => `${location.origin}${location.pathname}#${encodeSetup
 async function copy(): Promise<void> {
   try {
     await navigator.clipboard.writeText(link());
-    ui.flash('link', 'Copied');
+    ui.flash('link', '복사 완료');
   } catch {
     ui.manual(link());
   }
@@ -295,9 +295,9 @@ async function save(): Promise<void> {
     a.download = 'tick-tock-extinct.png';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-    ui.flash('card', 'Saved');
+    ui.flash('card', '저장 완료');
   } catch {
-    ui.flash('card', 'The camera jammed');
+    ui.flash('card', '촬영에 실패했습니다');
   }
 }
 
@@ -313,7 +313,7 @@ function connect(v: View): void {
     follow(id);
   };
   view.onLost = () => {
-    if (who !== null && ui.state === 'run') ui.say({ line: `${who.name} the ${SPECIES[who.sp]!.name} is no longer with us.` });
+    if (who !== null && ui.state === 'run') ui.say({ line: `${SPECIES[who.sp]!.name} ${who.name}: 더 이상 같이 있지 않습니다.` });
     who = null;
     ui.tag(null);
   };
@@ -327,12 +327,13 @@ function flatten(): void {
   c.id = 'scene';
   c.tabIndex = 0;
   c.setAttribute('role', 'img');
-  c.setAttribute('aria-label', 'A map of the island inside the watch.');
+  c.setAttribute('aria-label', '회중시계 속 섬의 지도입니다.');
   document.querySelector('#scene')!.replaceWith(c);
   connect(new FlatView(c));
 }
 
 async function boot(): Promise<void> {
+  await document.fonts?.load('600 16px "Pocket Hangul"', '째깍').catch(() => {});
   try {
     if (new URLSearchParams(location.search).has('flat')) throw new Error('asked for the map');
     const { World3D } = await import('./view/index.ts');
@@ -343,7 +344,7 @@ async function boot(): Promise<void> {
       if (old.kind === '3d') pics = pics.length ? pics : view.portraits();
       view.load(sim);
       layout();
-      ui.say({ line: 'Your graphics card let go of the watch. Here is a map instead.' });
+      ui.say({ line: '3D 화면을 표시할 수 없어 지도로 전환합니다.' });
     });
   } catch {
     flatten();

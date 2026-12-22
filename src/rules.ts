@@ -7,19 +7,19 @@ export const STEPS_PER_SECOND = 10;
 
 export type LawId = 'nohunt' | 'triplets' | 'immortal' | 'moon' | 'huge' | 'winter';
 export const LAWS: { id: LawId; name: string; note: string }[] = [
-  { id: 'nohunt', name: 'No hunting', note: 'Predators must eat salad. They will hate it.' },
-  { id: 'triplets', name: 'Triplets for everyone', note: 'Every litter gets two more mouths.' },
-  { id: 'immortal', name: 'Old age is cancelled', note: 'Nobody retires. Nobody leaves the table.' },
-  { id: 'moon', name: 'Moon gravity', note: 'Moving is cheap, pouncing is hard.' },
-  { id: 'huge', name: 'Everything is huge', note: 'Twice the animal, twice the lunch.' },
-  { id: 'winter', name: 'Winter is most of the year', note: 'Spring is a rumour.' },
+  { id: 'nohunt', name: '사냥 금지', note: '포식자도 샐러드만 먹습니다. 아마 싫어하겠죠.' },
+  { id: 'triplets', name: '모두 세쌍둥이', note: '태어나는 새끼가 두 마리 더 늘어납니다.' },
+  { id: 'immortal', name: '노화 폐지', note: '아무도 은퇴하지 않고 밥상도 떠나지 않습니다.' },
+  { id: 'moon', name: '달의 중력', note: '이동은 쉽고 덮치기는 어렵습니다.' },
+  { id: 'huge', name: '모두 거대해진다', note: '몸집도 두 배, 점심도 두 배.' },
+  { id: 'winter', name: '기나긴 겨울', note: '봄은 소문으로만 듣습니다.' },
 ];
 
 export type DialId = 'sun' | 'sea' | 'green';
 export const DIALS: { id: DialId; name: string; low: string; high: string }[] = [
-  { id: 'sun', name: 'Sun', low: 'freezer', high: 'oven' },
-  { id: 'sea', name: 'Sea', low: 'dry', high: 'flood' },
-  { id: 'green', name: 'Greenery', low: 'barren', high: 'jungle' },
+  { id: 'sun', name: '햇빛', low: '냉동실', high: '오븐' },
+  { id: 'sea', name: '바다', low: '가뭄', high: '홍수' },
+  { id: 'green', name: '녹지', low: '황무지', high: '밀림' },
 ];
 
 export interface Rules {
@@ -72,27 +72,27 @@ export const GUL = 5;
 
 export const SPECIES: Species[] = [
   {
-    name: 'Nibblet', plural: 'Nibblets', diet: 'eats grass', eats: 'grass', color: '#f3dfc6',
+    name: '냠냠이', plural: '냠냠이', diet: '풀을 먹음', eats: 'grass', color: '#f3dfc6',
     start: 60, speed: 0.34, burn: 0.95, bite: 5, life: 2.4, mature: 0.35, litter: 2, rest: 52, lo: -1, hi: 30, sense: 9, room: 80,
   },
   {
-    name: 'Puffalo', plural: 'Puffalo', diet: 'eats grass', eats: 'grass', color: '#8d5aa8',
+    name: '털소', plural: '털소', diet: '풀을 먹음', eats: 'grass', color: '#8d5aa8',
     start: 26, speed: 0.2, burn: 0.75, bite: 4.5, life: 5, mature: 0.9, litter: 1, rest: 80, lo: -16, hi: 18, sense: 10, room: 30,
   },
   {
-    name: 'Stiltneck', plural: 'Stiltnecks', diet: 'eats leaves', eats: 'leaves', color: '#f0a92e',
+    name: '긴목이', plural: '긴목이', diet: '나뭇잎을 먹음', eats: 'leaves', color: '#f0a92e',
     start: 16, speed: 0.26, burn: 0.7, bite: 5, life: 5.5, mature: 1, litter: 1, rest: 80, lo: 7, hi: 36, sense: 20, room: 22,
   },
   {
-    name: 'Damp Gerald', plural: 'Damp Geralds', diet: 'eats shore bugs', eats: 'bugs', color: '#2fa7a0',
+    name: '축축한 제럴드', plural: '축축한 제럴드', diet: '물가 곤충을 먹음', eats: 'bugs', color: '#2fa7a0',
     start: 34, speed: 0.24, burn: 0.7, bite: 5, life: 3, mature: 0.5, litter: 2, rest: 75, lo: 4, hi: 33, sense: 9, room: 30,
   },
   {
-    name: 'Grumblefox', plural: 'Grumblefoxes', diet: 'eats the others', eats: 'meat', color: '#e0542b',
+    name: '투덜여우', plural: '투덜여우', diet: '다른 동물을 먹음', eats: 'meat', color: '#e0542b',
     start: 12, speed: 0.46, burn: 0.62, bite: 60, life: 4.2, mature: 0.8, litter: 2, rest: 90, lo: -10, hi: 31, sense: 17, room: 16,
   },
   {
-    name: 'Gullible', plural: 'Gullibles', diet: 'eats leftovers', eats: 'carrion', color: '#dfe6ec',
+    name: '순진갈매기', plural: '순진갈매기', diet: '남은 사체를 먹음', eats: 'carrion', color: '#dfe6ec',
     start: 10, speed: 0.75, burn: 0.55, bite: 5, life: 4.6, mature: 0.8, litter: 2, rest: 90, lo: -14, hi: 34, sense: 45, room: 12,
   },
 ];

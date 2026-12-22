@@ -52,20 +52,20 @@ export class UI {
   constructor(root: HTMLElement, private readonly on: Calls) {
     this.root = root;
     root.innerHTML = `
-      <canvas id="scene" tabindex="0" role="img" aria-label="An open pocket watch with a living island where the dial should be. Arrow keys turn it, plus and minus zoom."></canvas>
+      <canvas id="scene" tabindex="0" role="img" aria-label="회중시계 안에 살아 있는 섬이 있습니다. 방향키로 돌리고 +와 -로 확대하거나 축소합니다."></canvas>
       <div id="tag" hidden><b></b><span></span></div>
       <div id="top" hidden>
         <p id="when"><b></b> <span></span></p>
-        <div id="speeds" role="group" aria-label="Speed">
-          <button data-speed="0" aria-label="Pause">❙❙</button><button data-speed="1">1×</button><button data-speed="3">3×</button><button data-speed="8">8×</button>
+        <div id="speeds" role="group" aria-label="속도">
+          <button data-speed="0" aria-label="일시 정지">❙❙</button><button data-speed="1">1×</button><button data-speed="3">3×</button><button data-speed="8">8×</button>
         </div>
-        <button id="sound" aria-pressed="true" aria-label="Sound"><span class="wide">Sound on</span><span class="slim">♪</span></button>
-        <button id="lid" aria-pressed="false" aria-label="Read the lid"><span class="wide">Read the lid</span><span class="slim">Lid</span></button>
-        <button id="sheet" aria-expanded="false" aria-controls="panel">Rules</button>
+        <button id="sound" aria-pressed="true" aria-label="소리"><span class="wide">소리 켜짐</span><span class="slim">♪</span></button>
+        <button id="lid" aria-pressed="false" aria-label="뚜껑의 기록 보기"><span class="wide">뚜껑의 기록 보기</span><span class="slim">뚜껑</span></button>
+        <button id="sheet" aria-expanded="false" aria-controls="panel">규칙</button>
       </div>
       <div id="feed" role="log" aria-live="polite"></div>
-      <section id="panel" aria-label="Leaflet"></section>
-      <nav id="roll" aria-label="Who is alive" hidden></nav>`;
+      <section id="panel" aria-label="안내서"></section>
+      <nav id="roll" aria-label="살아 있는 종" hidden></nav>`;
     this.canvas = $('#scene');
     this.panel = $('#panel');
     this.feed = $('#feed');
@@ -133,7 +133,7 @@ export class UI {
     const off = locked ? ' disabled' : '';
     const dials = DIALS.map((d) => `
       <label class="dial"><small>${d.low}</small><b>${d.name} <output>${r[d.id]}</output></b><small>${d.high}</small>
-        <input type="range" min="0" max="100" value="${r[d.id]}" style="--at:${r[d.id]}%" data-dial="${d.id}" aria-label="${d.name}, from ${d.low} to ${d.high}"${off}></label>`).join('');
+        <input type="range" min="0" max="100" value="${r[d.id]}" style="--at:${r[d.id]}%" data-dial="${d.id}" aria-label="${d.name}: ${d.low}에서 ${d.high}까지"${off}></label>`).join('');
     const laws = LAWS.map((l) => `
       <label class="law"><input type="checkbox" role="switch" data-law="${l.id}"${r.laws[l.id] ? ' checked' : ''}${off}><i></i><span><b>${l.name}</b> <small>${l.note}</small></span></label>`).join('');
     return `<div class="dials">${dials}</div><div class="laws">${laws}</div>`;
@@ -153,33 +153,33 @@ export class UI {
     this.replay = replay;
     this.feed.replaceChildren();
     const lead = replay
-      ? 'Somebody sent you this island. The rules are theirs, and so is whatever happens next.'
-      : 'Somebody took the dial out of this watch and put an island in. You make the rules. The hour hand goes round once, that is twelve years, and then we count who is left.';
-    const bets = [...SPECIES.map((x, i) => [i, x.plural, x.diet] as const), [NOBODY, 'Nobody', 'optimist'] as const].map(([i, n, d]) => `
+      ? '누군가 이 섬을 보냈습니다. 규칙도, 앞으로 벌어질 일도 그 사람의 선택에서 시작됐습니다.'
+      : '누군가 회중시계의 문자판을 빼고 섬을 넣었습니다. 규칙은 당신이 정합니다. 시침이 한 바퀴 도는 12년 동안 어떤 종이 살아남을까요?';
+    const bets = [...SPECIES.map((x, i) => [i, x.plural, x.diet] as const), [NOBODY, '아무도 안 사라짐', '낙관적인 선택'] as const].map(([i, n, d]) => `
       <label class="bet"><input type="radio" name="bet" value="${i}"${s.bet === i ? ' checked' : ''}${replay ? ' disabled' : ''}>
         <span class="pass">${i === NOBODY ? '<em>?</em>' : this.pic(i)}</span><b>${n}</b><small>${d}</small></label>`).join('');
     const n = s.journal.length;
     this.show('setup', `
-      <h1>Tick Tock Extinct</h1><p class="lead">${lead}</p>
-      <div class="tabs"><button data-tab="bet">The bet</button><button data-tab="rules">The rules</button></div>
-      <fieldset class="bets"><legend>${replay ? 'Their bet on who goes first' : 'Who goes first?'}</legend><div>${bets}</div></fieldset>
-      <fieldset class="rules"><legend>${replay ? 'Their rules' : 'Your rules'}</legend>${this.rules(s.rules, replay)}
-        ${replay && n > 0 ? `<p>They also meddled ${times(n)} along the way. You will see it happen.</p>` : ''}</fieldset>
-      <footer><button id="wind" class="main">${replay ? 'Wind it up and watch' : 'Wind it up'}</button>${replay ? '<button id="own">Play this island yourself</button>' : ''}</footer>`);
+      <h1>째깍, 멸종!</h1><p class="lead">${lead}</p>
+      <div class="tabs"><button data-tab="bet">멸종 예측</button><button data-tab="rules">섬의 규칙</button></div>
+      <fieldset class="bets"><legend>${replay ? '공유자가 고른 종' : '어떤 종이 먼저 사라질까요?'}</legend><div>${bets}</div></fieldset>
+      <fieldset class="rules"><legend>${replay ? '공유자의 규칙' : '나의 규칙'}</legend>${this.rules(s.rules, replay)}
+        ${replay && n > 0 ? `<p>공유자는 도중에 규칙을 ${times(n)} 바꿨습니다. 재생하면서 그 장면을 볼 수 있습니다.</p>` : ''}</fieldset>
+      <footer><button id="wind" class="main">${replay ? '태엽을 감고 지켜보기' : '태엽 감기'}</button>${replay ? '<button id="own">이 섬에서 직접 해보기</button>' : ''}</footer>`);
     this.tab('bet');
   }
 
   run(s: Setup, rules: Rules): void {
     this.spark = -1;
     this.show('run', `
-      <h2>${this.replay ? 'Their rules' : 'Your rules'}</h2>
-      <p class="lead">${this.replay ? 'This is a replay, so the knobs are glued on.' : 'Change them whenever you like. It all goes on the record.'}</p>
+      <h2>${this.replay ? '공유자의 규칙' : '나의 규칙'}</h2>
+      <p class="lead">${this.replay ? '다시 보기 중에는 규칙을 바꿀 수 없습니다.' : '언제든 규칙을 바꿀 수 있습니다. 바뀐 내용은 모두 기록됩니다.'}</p>
       ${this.rules(rules, this.replay)}
-      <footer>${this.replay ? '<button id="own">Play this island yourself</button>' : '<button id="drop">Drop the watch</button><small>Works once.</small>'}</footer>`);
+      <footer>${this.replay ? '<button id="own">이 섬에서 직접 해보기</button>' : '<button id="drop">시계 떨어뜨리기</button><small>한 번만 가능합니다.</small>'}</footer>`);
     $('#roll').innerHTML = SPECIES.map((x, i) => `
-      <button data-look="${i}" title="Look at one of the ${x.plural}"><span class="pass">${this.pic(i)}</span><b>${x.plural}</b>${s.bet === i ? '<em>your bet</em>' : ''}
+      <button data-look="${i}" title="${x.plural} 한 마리 따라가기"><span class="pass">${this.pic(i)}</span><b>${x.plural}</b>${s.bet === i ? '<em>내 예상</em>' : ''}
         <strong>0</strong><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><path stroke="${INK[i]}"/></svg></button>`).join('');
-    if (this.replay) $('#roll').querySelectorAll('em').forEach((e) => (e.textContent = 'their bet'));
+    if (this.replay) $('#roll').querySelectorAll('em').forEach((e) => (e.textContent = '공유자의 예상'));
   }
 
   /** Reflects a change that did not come from the player's hand. */
@@ -195,7 +195,7 @@ export class UI {
     const b = document.querySelector<HTMLButtonElement>('#drop');
     if (b === null) return;
     b.disabled = true;
-    b.textContent = 'Dropped';
+    b.textContent = '떨어뜨림';
   }
 
   /** The leaflet can only take so many corrections. */
@@ -210,7 +210,7 @@ export class UI {
   toggle(id: 'sound' | 'lid', on: boolean): void {
     const b = $(`#${id}`);
     b.setAttribute('aria-pressed', String(on));
-    $('.wide', b).textContent = id === 'sound' ? `Sound ${on ? 'on' : 'off'}` : on ? 'Back to the island' : 'Read the lid';
+    $('.wide', b).textContent = id === 'sound' ? `소리 ${on ? '켜짐' : '꺼짐'}` : on ? '섬으로 돌아가기' : '뚜껑의 기록 보기';
   }
 
   tick(sim: Sim, followed: number | null): void {
@@ -218,7 +218,7 @@ export class UI {
     const text = (e: Element, s: string): void => {
       if (e.textContent !== s) e.textContent = s;
     };
-    text($('#when b'), `Year ${yearOf(t)} of ${YEARS}`);
+    text($('#when b'), `${YEARS}년 중 ${yearOf(t)}년 차`);
     text($('#when span'), `${seasonOf(sim.phase)}, ${Math.round(sim.air)} °C`.replace('-', '\u2212'));
     const draw = this.spark !== sim.history.length;
     this.spark = sim.history.length;
@@ -227,7 +227,7 @@ export class UI {
       const b = el as HTMLButtonElement;
       const f = sim.fates[i]!;
       const gone = f.extinctAt !== null;
-      text($('strong', b), gone ? `gone, year ${yearOf(f.extinctAt!)}` : String(sim.count[i]));
+      text($('strong', b), gone ? `${yearOf(f.extinctAt!)}년 차 멸종` : String(sim.count[i]));
       b.classList.toggle('gone', gone);
       b.classList.toggle('few', !gone && sim.count[i]! <= 4);
       b.classList.toggle('seen', sp === i);
@@ -239,7 +239,7 @@ export class UI {
   say(n: { title?: string; line: string; sp?: number; look?: boolean; kind?: string }): void {
     const p = document.createElement('div');
     p.className = `note ${n.kind ?? ''}`;
-    p.innerHTML = `${n.sp === undefined ? '' : `<span class="pass">${this.pic(n.sp)}</span>`}<p>${n.title ? `<b>${esc(n.title)}</b> ` : ''}${esc(n.line)}</p>${n.look ? `<button data-look="${n.sp}">Look</button>` : ''}`;
+    p.innerHTML = `${n.sp === undefined ? '' : `<span class="pass">${this.pic(n.sp)}</span>`}<p>${n.title ? `<b>${esc(n.title)}</b> ` : ''}${esc(n.line)}</p>${n.look ? `<button data-look="${n.sp}">보기</button>` : ''}`;
     this.feed.append(p);
     while (this.feed.children.length > 4) this.feed.firstChild!.remove();
     setTimeout(() => {
@@ -270,10 +270,10 @@ export class UI {
       <p class="verdict ${r.won === null ? '' : r.won ? 'won' : 'lost'}">${esc(r.bet)}</p>
       <ul class="rows">${rows}</ul>
       ${chart(sim.history, sim.fates)}
-      <p id="twin">Asking the same island how it would have gone without you.</p>
+      <p id="twin">같은 섬에 아무도 손대지 않았다면 어땠을지 계산 중입니다.</p>
       ${r.facts.map((f) => `<p>${esc(f)}</p>`).join('')}
-      <footer><button id="fresh" class="main">New island</button><button id="again">${own ? 'Same island' : 'Play it yourself'}</button>
-        <button id="link">Copy link</button><button id="card">Postcard</button></footer>`);
+      <footer><button id="fresh" class="main">새 섬</button><button id="again">${own ? '같은 섬' : '직접 해보기'}</button>
+        <button id="link">링크 복사</button><button id="card">엽서 저장</button></footer>`);
   }
 
   twin(line: string): void {
@@ -298,7 +298,7 @@ export class UI {
     i.id = 'url';
     i.readOnly = true;
     i.value = url;
-    i.setAttribute('aria-label', 'Link to this run');
+    i.setAttribute('aria-label', '이 기록의 링크');
     $('#panel footer').append(i);
     i.select();
   }
@@ -329,8 +329,8 @@ function chart(history: number[][], fates: Fate[]): string {
     const x = Math.ceil(f.extinctAt! / 12) / span * W;
     return `<path d="M${x - 3} ${H - 3}l6 6m0 -6l-6 6" stroke="${INK[f.sp]}" stroke-width="2"/>`;
   }).join('');
-  const years = [1, 3, 6, 9, 12].map((n) => `<text x="${((n * YEAR) / END) * W}" y="${H + 15}" text-anchor="${n === 12 ? 'end' : 'middle'}">${n === 1 ? 'year 1' : n}</text>`).join('');
-  return `<figure><svg viewBox="-26 -8 ${W + 34} ${H + 28}" role="img" aria-label="How many of each species were alive, year by year. A cross marks an extinction.">
+  const years = [1, 3, 6, 9, 12].map((n) => `<text x="${((n * YEAR) / END) * W}" y="${H + 15}" text-anchor="${n === 12 ? 'end' : 'middle'}">${n === 1 ? '1년 차' : n}</text>`).join('');
+  return `<figure><svg viewBox="-26 -8 ${W + 34} ${H + 28}" role="img" aria-label="해마다 살아 있는 종별 개체 수. 십자가는 멸종을 나타냅니다.">
     ${marks.map((v) => `<path class="grid" d="M0 ${y(v)}H${W}"/><text x="-5" y="${y(v) + 3}" text-anchor="end">${v}</text>`).join('')}
-    <path class="grid base" d="M0 ${H}H${W}"/>${years}${lines}${ends}</svg><figcaption>Heads counted, in the colours above. A cross is the last one.</figcaption></figure>`;
+    <path class="grid base" d="M0 ${H}H${W}"/>${years}${lines}${ends}</svg><figcaption>색은 위 종 목록과 같습니다. 십자가는 마지막 개체가 사라진 시점입니다.</figcaption></figure>`;
 }

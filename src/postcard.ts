@@ -20,7 +20,7 @@ export async function postcard(shot: HTMLCanvasElement, headline: string, fates:
   g.drawImage(shot, 0, 0, 1200, 800);
   g.fillStyle = '#1d1a16';
   g.textBaseline = 'alphabetic';
-  g.font = '600 58px "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif';
+  g.font = '600 58px "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, "Pocket Hangul", serif';
   g.fillText(`${headline}.`, 56, 892, 1088);
   const faces = await Promise.all(pics.map(picture));
   fates.forEach((f, i) => {
@@ -32,14 +32,14 @@ export async function postcard(shot: HTMLCanvasElement, headline: string, fates:
     if (f.extinctAt !== null) g.filter = 'grayscale(1) contrast(.8)';
     g.drawImage(faces[i]!, x, 917, 168, 168);
     g.restore();
-    g.font = '600 24px Palatino, "Palatino Linotype", Georgia, serif';
+    g.font = '600 24px Palatino, "Palatino Linotype", Georgia, "Pocket Hangul", serif';
     g.fillStyle = '#1d1a16';
     g.fillText(SPECIES[i]!.plural, x, 1108, 168);
     g.fillStyle = f.extinctAt === null ? '#1f5f3a' : '#8e2f2b';
-    g.fillText(f.extinctAt === null ? `${f.alive} alive` : `gone, year ${yearOf(f.extinctAt)}`, x, 1138, 168);
+    g.fillText(f.extinctAt === null ? `${f.alive}마리 생존` : `${yearOf(f.extinctAt)}년 차 멸종`, x, 1138, 168);
   });
   g.fillStyle = '#6a5a45';
-  g.font = '24px Palatino, "Palatino Linotype", Georgia, serif';
-  g.fillText('Tick Tock Extinct, twelve years in a pocket watch', 56, 1178);
+  g.font = '24px Palatino, "Palatino Linotype", Georgia, "Pocket Hangul", serif';
+  g.fillText('째깍, 멸종! · 회중시계 속 12년', 56, 1178);
   return new Promise((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error('no picture'))), 'image/png'));
 }
