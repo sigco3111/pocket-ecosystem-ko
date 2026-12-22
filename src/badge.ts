@@ -37,6 +37,7 @@ const css = `
     overflow: hidden;
     color: #e2ab2f;
     text-overflow: ellipsis;
+    font-family: "Pocket Hangul", system-ui, sans-serif;
   }
   button {
     border: 0;
