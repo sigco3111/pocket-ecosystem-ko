@@ -10,7 +10,7 @@ import { NOISE, patch, world } from './shared.ts';
 const RING = 61; // outer edge of the enamel
 const CASE = 70;
 const TABLE = -17;
-const SERIF = '"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif';
+const SERIF = '"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,"Times New Roman","Pocket Hangul",serif';
 const ROMAN = ['XII', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'];
 
 export interface Grave {
@@ -247,14 +247,14 @@ export class Watch {
     c.textBaseline = 'middle';
     if (graves.length === 0) {
       c.font = `italic 46px ${SERIF}`;
-      c.fillText('To whom it may concern,', 512, 420);
+      c.fillText('이 시계를 열어본 분께,', 512, 420);
       c.font = `64px ${SERIF}`;
-      c.fillText('there were six of us.', 512, 500);
+      c.fillText('처음에는 여섯 종이 있었습니다.', 512, 500);
       c.font = `italic 34px ${SERIF}`;
-      c.fillText('(room left for updates)', 512, 580);
+      c.fillText('(앞으로 새겨질 기록을 위한 자리)', 512, 580);
     } else {
       c.font = `italic 42px ${SERIF}`;
-      c.fillText('No longer ticking', 512, 172);
+      c.fillText('멈춰 버린 시간', 512, 172);
       const step = Math.min(176, 610 / graves.length);
       const top = 560 - (step * graves.length) / 2;
       graves.forEach((g, i) => {
