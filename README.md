@@ -1,74 +1,74 @@
-# Tick Tock Extinct
+# ⏱️ 째깍, 멸종! (Tick Tock Extinct)
 
-**Play: https://luxipux.github.io/advent-of-slop-22-pocket-ecosystem/**
+**작은 섬이 들어 있는 회중시계. 태엽이 한 바퀴 도는 12년 동안 어떤 종이 먼저 사라질까요?** 햇빛·바다·녹지를 조절하고, 섬에 엉뚱한 규칙을 몇 개 더해 결과를 지켜보는 장난감 생태계입니다.
 
-Somebody took the dial out of this pocket watch and put an island in. It has six species, one mountain and no plan. Set
-the sun, the sea and a few questionable laws, bet on who disappears first, and wind it up. The hour hand goes round
-once. That is twelve years. Then we count who is left, and the rest get engraved on the lid.
+[원작 저장소](https://github.com/luxipux/advent-of-slop-22-pocket-ecosystem) · [원작 플레이 (영어)](https://luxipux.github.io/advent-of-slop-22-pocket-ecosystem/) · [원문 README](README.en.md) · [Advent of AI Slop 22일 차](https://advent-of-slop.quesma.com/day/22/)
 
-Made for day 22 of [Advent of AI Slop](https://advent-of-slop.quesma.com/day/22/), "Pocket ecosystem".
+> luxipux의 원작을 바탕으로 만든 비공식 한국어판입니다. 원작 저장소에는 별도의 라이선스가 명시되어 있지 않습니다. 원작의 코드·그림에 새로운 라이선스를 부여하지 않으며, 이 저장소는 원작 자료의 별도 재사용이나 재배포를 허가하지 않습니다. 원작자의 요청이 있으면 공개판을 내리겠습니다.
 
-![An open brass pocket watch with a living island for a dial, and two extinct species engraved on the lid](public/preview.png)
+## 플레이 화면
 
-## How to play
+![한국어판 시계와 시작 규칙](ko-setup.jpg)
 
-1. **Bet** on the species you think goes first. "Nobody" is also a bet, just not a good one.
-2. **Set the rules.** Three dials (sun, sea, greenery) and six laws, from "No hunting" to "Everything is huge".
-3. **Wind it up** and watch. You can change any rule while it runs, or drop the watch. That works once.
-4. **Read the report:** who went, when, and of what. It also plays the same island again without your rules, so you know
-   exactly which species are your fault.
+![한국어판 12년 뒤 생태계 보고서](ko-report.jpg)
 
-Drag to turn the watch, scroll or pinch to zoom, click an animal to follow it. Everybody has a name. Keys: arrows turn,
-plus and minus zoom, space pauses, 1 to 3 set the speed, Escape lets go.
+## 플레이 방법
 
-"Copy link" shares the whole run, with every rule you changed on the way. "Postcard" saves a picture of the losses.
+1. 가장 먼저 사라질 종을 고릅니다. 아무 종도 사라지지 않는다는 데 걸어도 됩니다.
+2. **햇빛·바다·녹지**의 세 눈금과 **사냥 금지·세쌍둥이·노화 폐지·달의 중력·거대화·기나긴 겨울**의 여섯 규칙을 조절합니다.
+3. **태엽 감기**를 누릅니다. 주행 중에 규칙을 바꿔도 모두 기록됩니다. 시계를 떨어뜨리는 것은 한 번만 할 수 있습니다.
+4. **보고서**에서 살아남은 수, 마지막 개체가 사라진 시기와 이유, 연도별 그래프를 확인합니다. 아무도 손대지 않았을 때의 같은 섬도 함께 계산합니다.
+5. **링크 복사**로 섬과 규칙 변경 내역을 공유하거나 **엽서 저장**으로 PNG를 만듭니다.
 
-## The six
+| 입력 | 조작 |
+|---|---|
+| 끌기 / 방향키 | 시계 돌리기 |
+| 휠, 두 손가락 오므리기 / +, - | 확대·축소 |
+| 동물 클릭 | 한 마리 따라가기 |
+| 스페이스 / Esc | 일시 정지 / 따라가기 해제 |
+| 1, 2, 3 | 1배, 3배, 8배속 |
 
-| Species | Eats | Trouble |
+| 종 | 먹이 | 어려움 |
 |---|---|---|
-| Nibblets | grass | everybody else's lunch |
-| Puffalo | grass | heat, they are mostly wool |
-| Stiltnecks | leaves, nothing else | cold, and a lack of trees |
-| Damp Geralds | shore bugs | drought and frost |
-| Grumblefoxes | the others | running out of the others |
-| Gullibles | leftovers | a world where nobody dies |
+| 냠냠이 | 풀 | 다른 종에게 먹히기 쉬움 |
+| 털소 | 풀 | 털이 많아 더위에 약함 |
+| 긴목이 | 나뭇잎 | 추위와 나무 부족 |
+| 축축한 제럴드 | 물가 곤충 | 가뭄과 서리 |
+| 투덜여우 | 다른 동물 | 사냥감 감소 |
+| 순진갈매기 | 사체 | 아무도 죽지 않으면 먹이가 없음 |
 
-## What is real and what is not
+## 구현된 시스템
 
-- The ending is not scripted. Every animal has a place, energy, an age and three genes (size, fur, legs) that its
-  young inherit with small changes. It eats what is really there, so a meadow can be eaten bare. The cause of death in
-  the report is what actually took its energy.
-- The grass on screen is as tall as the grass in the simulation, and a tree with few leaves has been eaten.
-- The same link gives the same world. The simulation uses its own seeded random numbers and only `+ - * /` and square
-  roots, and there are tests for that.
-- With no rules touched, about three worlds in four lose one to three species. That was measured over many seeds and
-  tuned on purpose, because an island where nothing happens is a paperweight.
-- It is a toy, not an ecological model. The numbers were picked for a good twelve years, not taken from field studies.
+- **12년 생태계:** 각 개체가 위치, 에너지, 나이와 몸집·털·다리 특성을 갖습니다. 새끼는 작은 변이를 포함해 특성을 물려받습니다. 환경과 먹이 경쟁에서 생긴 변화가 종별 개체 수에 누적됩니다.
+- **날씨와 먹이:** 햇빛·바다·녹지 값과 계절이 생존 조건을 바꿉니다. 풀이 먹히면 실제 지도의 풀 높이가 줄고, 잎이 먹힌 나무는 성기게 보입니다. 사인은 에너지를 잃은 원인에 따라 기록됩니다.
+- **결정적 다시 보기:** 섬의 시드와 규칙 변경 기록을 링크에 저장합니다. 같은 링크는 같은 생태계와 순서대로 바뀐 규칙을 재생합니다. 비교 보고서는 같은 시드에서 기본값으로 돌린 별도 실행과 대조합니다.
+- **3D와 지도 모드:** Three.js로 회중시계, 섬, 생물을 그립니다. WebGL을 쓸 수 없을 때 또는 주소에 `?flat`을 붙이면 지도 모드로 전환합니다. 엽서와 뚜껑에는 결과를 새로 그립니다.
+- **한글화:** 시작 화면, 규칙·종 이름, 주행 알림, 동물 상태, 결과와 사인, 재생, 링크·엽서 UI를 번역했습니다. 종 ID, 공유 링크 형식과 시뮬레이션 수치는 바꾸지 않았습니다. 개체 이름의 원작 표기는 유지했습니다.
 
-## Sources
-
-- Drawn with [Three.js](https://threejs.org/) (MIT licence).
-- No outside models, pictures, fonts or sounds. The watch, the island, the fur and the animals are built in code, the
-  fonts are the ones already on your device, and the sounds are made with the Web Audio API.
-
-## How it was made
-
-- **Brainstorm, design, simulation, 3D, checks and publishing:** Claude Opus 5.6, high effort.
-- **Review of the plan before any code:** Claude Sonnet 5.6, as a subagent. The "same island without you" comparison was
-  its idea.
-- **Agent:** Claude Code, running in OpenBot.
-- **Tokens:** the number was not recorded, so it is not given here.
-
-## Development
+## 개발 및 구조
 
 ```sh
-pnpm install
-pnpm dev      # http://localhost:5173/
-pnpm test     # the simulation, the balance, the links and the report
-pnpm build    # typecheck and build to dist/
-node tools/balance.ts 40   # who dies under which law, without graphics
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm test
+pnpm build
 ```
 
-Add `?flat` to the address for the plain map, which is also what you get without WebGL. The simulation is in
-`src/sim.ts` and knows nothing about the picture. The picture is in `src/view/`.
+Node 버전은 [`.nvmrc`](.nvmrc), pnpm 버전은 [`package.json`](package.json)을 따릅니다. Vite가 `dist/`에 정적 사이트를 빌드하며, 모든 자원 경로는 GitHub Pages의 저장소 하위 경로에서도 동작합니다.
+
+| 파일 | 역할 |
+|---|---|
+| `src/sim.ts`, `src/rules.ts` | 생태계 계산, 기본값, 규칙 ID, 공유 기록 |
+| `src/main.ts`, `src/ui.ts` | 시간 진행과 조작, 메뉴·안내·보고서 |
+| `src/story.ts`, `src/postcard.ts` | 멸종 소식·비교 보고서, 엽서 PNG |
+| `src/view/` | Three.js 회중시계·섬 및 대체 지도 |
+| `src/audio.ts` | Web Audio 합성 소리 |
+| `tests/` | 규칙, 링크 재현, 종별 균형, 극단 조건, 보고서 |
+
+이 섬은 생태 예측 도구가 아니라 놀이입니다. 원작이 사용한 수치는 현장 조사값이 아니라 12년 동안 의미 있는 변화가 보이도록 조정한 값입니다.
+
+## 원작 및 제3자 자료
+
+- 원작: [luxipux / Tick Tock Extinct](https://github.com/luxipux/advent-of-slop-22-pocket-ecosystem). 원작 제작 내역과 도구는 [원문 README](README.en.md)에 보존했습니다.
+- Three.js: MIT. 시계·생물·환경과 소리는 원작에서 코드로 생성됩니다.
+- 한글 UI 글꼴: Noto Sans KR의 서브셋, [SIL Open Font License 1.1](public/OFL-Pocket-Hangul.txt). 이 조항은 글꼴에만 적용됩니다.
