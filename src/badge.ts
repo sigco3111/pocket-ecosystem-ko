@@ -10,7 +10,7 @@ const css = `
     max-width: 100vw;
     white-space: nowrap;
     background: #0f3b2d;
-    font: 700 0.8125rem/1.2 system-ui, sans-serif;
+    font: 700 0.8125rem/1.2 system-ui, "Pocket Hangul", sans-serif;
   }
   a,
   button {
